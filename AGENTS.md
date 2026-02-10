@@ -88,6 +88,16 @@ cargo insta accept
 - Accept valid changes with `cargo insta accept` or reject with `cargo insta reject`
 - Never commit `.snap.new` files - these are pending snapshot updates
 
+## Linting
+
+After each code change, run:
+
+```bash
+cargo clippy --all-targets --all-features
+```
+
+The workspace must remain free of Clippy diagnostics: no errors and no warnings.
+
 ## Version control
 
 This project uses jujutsu `jj` for version control

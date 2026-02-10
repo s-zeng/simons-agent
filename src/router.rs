@@ -75,8 +75,8 @@ impl Router {
         self.send_to_adapter(inbound.source.kind.clone(), outbound.clone())
             .await?;
 
-        if self.mirror_to_telegram && inbound.source.kind != SourceKind::Telegram {
-            if self.adapters.contains_key(&SourceKind::Telegram) {
+        if self.mirror_to_telegram && inbound.source.kind != SourceKind::Telegram
+            && self.adapters.contains_key(&SourceKind::Telegram) {
                 self.send_to_adapter(SourceKind::Telegram, outbound).await?;
                 relay.delivered_to.push(MessageSource {
                     kind: SourceKind::Telegram,
@@ -84,7 +84,6 @@ impl Router {
                     sender_display: "Mirror".to_string(),
                 });
             }
-        }
 
         self.push_outbound(response, relay);
         Ok(())
@@ -118,10 +117,10 @@ impl Router {
         while let Some(event_result) = stream.next().await {
             let event = event_result.map_err(|err| RouterError::Codex(err.to_string()))?;
             match event {
-                ThreadEvent::ItemCompleted { item } => {
-                    if let simons_codex::ThreadItem::AgentMessage { text, .. } = item {
-                        final_response = Some(text);
-                    }
+                ThreadEvent::ItemCompleted {
+                    item: simons_codex::ThreadItem::AgentMessage { text, .. },
+                } => {
+                    final_response = Some(text);
                 }
                 ThreadEvent::TurnFailed { error } => {
                     return Err(RouterError::Codex(error.message));
