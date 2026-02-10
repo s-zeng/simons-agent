@@ -1,0 +1,23 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({\n    \"thread_id\": thread.id().await, \"result\": result, \"stdin\":\n    fake.read_stdin(),\n})"
+---
+{
+  "result": {
+    "final_response": "Hi!",
+    "items": [
+      {
+        "id": "item_1",
+        "text": "Hi!",
+        "type": "agent_message"
+      }
+    ],
+    "usage": {
+      "cached_input_tokens": 12,
+      "input_tokens": 42,
+      "output_tokens": 5
+    }
+  },
+  "stdin": "Hello",
+  "thread_id": "thread_1"
+}

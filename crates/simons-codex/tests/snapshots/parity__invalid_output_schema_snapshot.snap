@@ -1,0 +1,7 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({\"error\": format_error_variant(error)})"
+---
+{
+  "error": "InvalidOutputSchema"
+}

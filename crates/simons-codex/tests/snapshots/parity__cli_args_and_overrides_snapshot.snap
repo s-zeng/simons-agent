@@ -1,0 +1,31 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({\"args\": fake.read_args()})"
+---
+{
+  "args": [
+    "exec",
+    "--experimental-json",
+    "--config",
+    "approval_policy=\"never\"",
+    "--config",
+    "sandbox_workspace_write.network_access=true",
+    "--model",
+    "gpt-test",
+    "--sandbox",
+    "workspace-write",
+    "--cd",
+    "/tmp/work",
+    "--add-dir",
+    "/tmp/one",
+    "--add-dir",
+    "/tmp/two",
+    "--skip-git-repo-check",
+    "--config",
+    "model_reasoning_effort=\"high\"",
+    "--config",
+    "web_search=\"disabled\"",
+    "--config",
+    "approval_policy=\"on-request\""
+  ]
+}

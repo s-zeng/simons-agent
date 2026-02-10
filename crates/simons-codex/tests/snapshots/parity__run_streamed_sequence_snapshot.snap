@@ -1,0 +1,32 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({ \"events\": events, \"thread_id\": thread.id().await, })"
+---
+{
+  "events": [
+    {
+      "thread_id": "thread_1",
+      "type": "thread.started"
+    },
+    {
+      "type": "turn.started"
+    },
+    {
+      "item": {
+        "id": "item_1",
+        "text": "Hi!",
+        "type": "agent_message"
+      },
+      "type": "item.completed"
+    },
+    {
+      "type": "turn.completed",
+      "usage": {
+        "cached_input_tokens": 12,
+        "input_tokens": 42,
+        "output_tokens": 5
+      }
+    }
+  ],
+  "thread_id": "thread_1"
+}

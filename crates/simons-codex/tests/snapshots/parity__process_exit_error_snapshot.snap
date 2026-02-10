@@ -1,0 +1,7 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({\"error\": error.to_string()})"
+---
+{
+  "error": "codex exec exited with code 7: boom"
+}

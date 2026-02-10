@@ -1,0 +1,17 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({\n    \"args\": args, \"resume_before_image\": match (resume_index, image_index)\n    { (Some(r), Some(i)) => r < i, _ => false, },\n})"
+---
+{
+  "args": [
+    "exec",
+    "--experimental-json",
+    "resume",
+    "thread_abc",
+    "--image",
+    "a.png",
+    "--image",
+    "b.jpg"
+  ],
+  "resume_before_image": true
+}

@@ -1,0 +1,13 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({ \"args\": args, \"schema_path_exists_after_run\": exists_after, })"
+---
+{
+  "args": [
+    "exec",
+    "--experimental-json",
+    "--output-schema",
+    "<SCHEMA_PATH>"
+  ],
+  "schema_path_exists_after_run": false
+}

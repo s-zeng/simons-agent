@@ -1,0 +1,10 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({ \"first_event\": first_event, \"second\": error_text, })"
+---
+{
+  "first_event": {
+    "type": "turn.started"
+  },
+  "second": "execution cancelled"
+}

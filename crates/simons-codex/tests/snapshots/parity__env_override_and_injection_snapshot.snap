@@ -1,0 +1,10 @@
+---
+source: crates/simons-codex/tests/parity.rs
+expression: "json!({\n    \"CUSTOM_ENV\": map.get(\"CUSTOM_ENV\"), \"OPENAI_BASE_URL\":\n    map.get(\"OPENAI_BASE_URL\"), \"CODEX_API_KEY\": map.get(\"CODEX_API_KEY\"),\n    \"CODEX_INTERNAL_ORIGINATOR_OVERRIDE\":\n    map.get(\"CODEX_INTERNAL_ORIGINATOR_OVERRIDE\"),\n})"
+---
+{
+  "CODEX_API_KEY": "test-key",
+  "CODEX_INTERNAL_ORIGINATOR_OVERRIDE": "codex_sdk_rs",
+  "CUSTOM_ENV": "custom",
+  "OPENAI_BASE_URL": "http://example.test"
+}

@@ -16,6 +16,11 @@ by Claude Code" somewhere in the file.
 ALL tests should be in the `tests/` directory, and should follow the snapshot 
 testing instructions in the `## Testing` section.
 
+This repository now includes a Rust workspace member at
+`crates/simons-codex` for the Codex stdin/stdout SDK. Code for that SDK lives
+under `crates/simons-codex/src` and integration tests live under
+`crates/simons-codex/tests`.
+
 This project is in heavy development. Whenever you make a change, make sure to 
 check `CLAUDE.md` and update it if necessary to reflect any newly added/changed 
 features or structures
