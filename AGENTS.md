@@ -21,6 +21,12 @@ This repository now includes a Rust workspace member at
 under `crates/simons-codex/src` and integration tests live under
 `crates/simons-codex/tests`.
 
+The root crate now includes a Codex-backed TUI chat application with a
+source-adapter router in `src/`:
+- `src/main.rs` runs the Ratatui interface
+- `src/router.rs` handles shared-thread conversation routing and relay metadata
+- `src/sources/` contains source adapters (TUI + mock Telegram)
+
 This project is in heavy development. Whenever you make a change, make sure to 
 check `CLAUDE.md` and update it if necessary to reflect any newly added/changed 
 features or structures

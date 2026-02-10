@@ -1,0 +1,41 @@
+---
+source: tests/tui_router_snapshot.rs
+assertion_line: 84
+expression: "json!({ \"last\": router.timeline().last(), \"lines\": router.timeline_lines(), })"
+---
+{
+  "last": {
+    "direction": "outbound",
+    "id": "msg-2",
+    "relay": {
+      "delivered_to": [
+        {
+          "kind": "tui",
+          "sender_display": "You",
+          "sender_id": "you"
+        },
+        {
+          "kind": "telegram",
+          "sender_display": "Mirror",
+          "sender_id": null
+        }
+      ],
+      "primary_destination": {
+        "kind": "tui",
+        "sender_display": "You",
+        "sender_id": "you"
+      }
+    },
+    "source": {
+      "kind": "codex",
+      "sender_display": "Codex",
+      "sender_id": "codex"
+    },
+    "text": "Mirrored response",
+    "timestamp": 2
+  },
+  "lines": [
+    "[t1] [TUI:You] mirror this",
+    "[t2] [Codex] Mirrored response [Sent to: TUI:You, Telegram:Mirror]"
+  ]
+}

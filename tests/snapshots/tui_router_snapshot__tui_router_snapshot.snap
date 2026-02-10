@@ -1,0 +1,95 @@
+---
+source: tests/tui_router_snapshot.rs
+assertion_line: 42
+expression: "json!({ \"timeline\": router.timeline(), \"lines\": router.timeline_lines(), })"
+---
+{
+  "lines": [
+    "[t1] [TUI:You] hello from tui",
+    "[t2] [Codex] Hi from Codex [Sent to: TUI:You]",
+    "[t3] [Telegram:Alice] hello from telegram",
+    "[t4] [Codex] Hi from Codex [Sent to: Telegram:Alice]"
+  ],
+  "timeline": [
+    {
+      "direction": "inbound",
+      "id": "msg-1",
+      "relay": {
+        "delivered_to": [],
+        "primary_destination": null
+      },
+      "source": {
+        "kind": "tui",
+        "sender_display": "You",
+        "sender_id": "you"
+      },
+      "text": "hello from tui",
+      "timestamp": 1
+    },
+    {
+      "direction": "outbound",
+      "id": "msg-2",
+      "relay": {
+        "delivered_to": [
+          {
+            "kind": "tui",
+            "sender_display": "You",
+            "sender_id": "you"
+          }
+        ],
+        "primary_destination": {
+          "kind": "tui",
+          "sender_display": "You",
+          "sender_id": "you"
+        }
+      },
+      "source": {
+        "kind": "codex",
+        "sender_display": "Codex",
+        "sender_id": "codex"
+      },
+      "text": "Hi from Codex",
+      "timestamp": 2
+    },
+    {
+      "direction": "inbound",
+      "id": "msg-3",
+      "relay": {
+        "delivered_to": [],
+        "primary_destination": null
+      },
+      "source": {
+        "kind": "telegram",
+        "sender_display": "Alice",
+        "sender_id": "alice"
+      },
+      "text": "hello from telegram",
+      "timestamp": 3
+    },
+    {
+      "direction": "outbound",
+      "id": "msg-4",
+      "relay": {
+        "delivered_to": [
+          {
+            "kind": "telegram",
+            "sender_display": "Alice",
+            "sender_id": "alice"
+          }
+        ],
+        "primary_destination": {
+          "kind": "telegram",
+          "sender_display": "Alice",
+          "sender_id": "alice"
+        }
+      },
+      "source": {
+        "kind": "codex",
+        "sender_display": "Codex",
+        "sender_id": "codex"
+      },
+      "text": "Hi from Codex",
+      "timestamp": 4
+    }
+  ]
+}

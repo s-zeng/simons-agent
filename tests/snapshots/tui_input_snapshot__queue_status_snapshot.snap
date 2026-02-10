@@ -1,0 +1,10 @@
+---
+source: tests/tui_input_snapshot.rs
+expression: "json!({\n    \"busy\": status_text(true, 2, \"\"), \"queued\": status_text(false, 3, \"\"),\n    \"idle_default\": status_text(false, 0, \"\"), \"idle_last\":\n    status_text(false, 0, \"Message processed.\"),\n})"
+---
+{
+  "busy": "Processing message (2 queued)",
+  "idle_default": "Ready. Slash commands: /help, /quit, /telegram <sender>: <message>",
+  "idle_last": "Message processed.",
+  "queued": "Ready to process (3 queued)"
+}

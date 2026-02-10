@@ -1,0 +1,23 @@
+---
+source: tests/tui_router_snapshot.rs
+assertion_line: 114
+expression: "json!({\n    \"first_line\": router.timeline_lines().first(), \"first_message\":\n    router.timeline().first(),\n})"
+---
+{
+  "first_line": "[t1] [Telegram:Jane] from telegram",
+  "first_message": {
+    "direction": "inbound",
+    "id": "msg-1",
+    "relay": {
+      "delivered_to": [],
+      "primary_destination": null
+    },
+    "source": {
+      "kind": "telegram",
+      "sender_display": "Jane",
+      "sender_id": "jane"
+    },
+    "text": "from telegram",
+    "timestamp": 1
+  }
+}

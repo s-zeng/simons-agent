@@ -1,0 +1,11 @@
+---
+source: tests/tui_router_snapshot.rs
+assertion_line: 53
+expression: "json!({\n    \"model\": options.model, \"sandbox_mode\": options.sandbox_mode,\n    \"has_working_directory\": options.working_directory.is_some(),\n    \"working_directory_ends_with_workspace\":\n    options.working_directory.as_ref().map(|path|\n    path.ends_with(\"workspace\")).unwrap_or(false),\n})"
+---
+{
+  "has_working_directory": true,
+  "model": "gpt-test",
+  "sandbox_mode": "workspace-write",
+  "working_directory_ends_with_workspace": true
+}

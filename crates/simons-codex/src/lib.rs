@@ -19,4 +19,4 @@ pub use options::{
     ApprovalMode, CodexConfigObject, CodexConfigValue, CodexOptions, Input, ModelReasoningEffort,
     SandboxMode, ThreadOptions, TurnOptions, UserInput, WebSearchMode,
 };
-pub use thread::{EventStream, RunStreamedResult, Turn};
+pub use thread::{EventStream, RunStreamedResult, Thread, Turn};

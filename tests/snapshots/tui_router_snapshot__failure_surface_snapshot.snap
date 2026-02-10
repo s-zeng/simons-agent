@@ -1,0 +1,43 @@
+---
+source: tests/tui_router_snapshot.rs
+assertion_line: 137
+expression: "json!({ \"timeline\": router.timeline(), \"lines\": router.timeline_lines(), })"
+---
+{
+  "lines": [
+    "[t1] [TUI:You] hello",
+    "[t2] [System] Codex error: codex streaming failed: rate limit exceeded"
+  ],
+  "timeline": [
+    {
+      "direction": "inbound",
+      "id": "msg-1",
+      "relay": {
+        "delivered_to": [],
+        "primary_destination": null
+      },
+      "source": {
+        "kind": "tui",
+        "sender_display": "You",
+        "sender_id": "you"
+      },
+      "text": "hello",
+      "timestamp": 1
+    },
+    {
+      "direction": "system",
+      "id": "msg-2",
+      "relay": {
+        "delivered_to": [],
+        "primary_destination": null
+      },
+      "source": {
+        "kind": "system",
+        "sender_display": "System",
+        "sender_id": null
+      },
+      "text": "Codex error: codex streaming failed: rate limit exceeded",
+      "timestamp": 2
+    }
+  ]
+}

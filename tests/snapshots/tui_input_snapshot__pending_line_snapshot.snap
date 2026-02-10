@@ -1,0 +1,7 @@
+---
+source: tests/tui_input_snapshot.rs
+expression: "json!({ \"pending_line\": render_pending_line(&telegram), })"
+---
+{
+  "pending_line": "[pending] [Telegram:Jane Doe] ping from mobile"
+}

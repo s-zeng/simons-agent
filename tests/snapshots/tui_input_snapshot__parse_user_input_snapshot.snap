@@ -1,0 +1,36 @@
+---
+source: tests/tui_input_snapshot.rs
+expression: "json!({\n    \"telegram\":\n    {\n        \"origin_message_id\": telegram.origin_message_id, \"source_kind\": match\n        telegram.source.kind
+        {
+            SourceKind::Telegram => \"telegram\", SourceKind::Tui => \"tui\",
+            SourceKind::Codex => \"codex\", SourceKind::System => \"system\",
+        }, \"sender_display\": telegram.source.sender_display, \"sender_id\":
+        telegram.source.sender_id, \"text\": telegram.text,
+    }, \"tui\":
+    {
+        \"origin_message_id\": tui.origin_message_id, \"source_kind\": match
+        tui.source.kind
+        {
+            SourceKind::Telegram => \"telegram\", SourceKind::Tui => \"tui\",
+            SourceKind::Codex => \"codex\", SourceKind::System => \"system\",
+        }, \"sender_display\": tui.source.sender_display, \"sender_id\":
+        tui.source.sender_id, \"text\": tui.text,
+    }
+})"
+---
+{
+  "telegram": {
+    "origin_message_id": "origin-1",
+    "sender_display": "Alice Smith",
+    "sender_id": "alice_smith",
+    "source_kind": "telegram",
+    "text": "hello"
+  },
+  "tui": {
+    "origin_message_id": "origin-2",
+    "sender_display": "You",
+    "sender_id": "you",
+    "source_kind": "tui",
+    "text": "normal message"
+  }
+}
